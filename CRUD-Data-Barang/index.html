@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Data Barang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Manajemen Data Barang</h1>
+                <p>Kelola inventaris barang dengan mudah</p>
+            </div>
+            <span class="logo">INVENTORY</span>
+        </header>
+
+        <section class="statistics">
+            <div class="stat-card">
+                <span>Total Jenis Barang</span>
+                <h2 id="totalBarang">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Total Stok</span>
+                <h2 id="totalStok">0</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="formTitle">Tambah Data Barang</h2>
+
+            <form id="barangForm">
+                <input type="hidden" id="barangId">
+
+                <div class="form-grid">
+                    <div>
+                        <label>Nama Barang</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama barang" required>
+                    </div>
+
+                    <div>
+                        <label>Kategori</label>
+                        <select id="kategori" required>
+                            <option value="">Pilih kategori</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Peralatan">Peralatan</option>
+                            <option value="ATK">ATK</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Harga (Rp)</label>
+                        <input type="number" id="harga" min="0" placeholder="Masukkan harga" required>
+                    </div>
+
+                    <div>
+                        <label>Stok</label>
+                        <input type="number" id="stok" min="0" placeholder="Masukkan stok" required>
+                    </div>
+                </div>
+
+                <div class="description">
+                    <label>Deskripsi</label>
+                    <textarea id="deskripsi" placeholder="Masukkan deskripsi barang"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn">+ Simpan Barang</button>
+                    <button type="button" id="cancelBtn" class="cancel" hidden>
+                        Batal Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <div class="table-header">
+                <h2>Daftar Data Barang</h2>
+                <button onclick="loadBarang()" class="refresh">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="loading">Memuat data...</div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Deskripsi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="barangList">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Sistem Manajemen Data Barang | CRUD API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
