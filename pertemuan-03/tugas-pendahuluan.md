@@ -1,7 +1,7 @@
 # TUGAS PENDAHULUAN
 ## Praktikum Pemrograman Berbasis Platform — Pertemuan 3
 
-**Nama:** M. Febri Dw id anasaputra  
+**Nama:** M. Febri Dwidanasaputra  
 **NIM:** 2024520089  
 **Materi:** Component-based CSS/UI Framework vs Utility-first CSS & Authentication vs Authorization
 
