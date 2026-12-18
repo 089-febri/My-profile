@@ -2,3 +2,5 @@
 mode_moduls/
 .dark_tool/
 .env
+
+node_modules/
