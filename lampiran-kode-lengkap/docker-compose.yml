@@ -1,0 +1,23 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pertemuan-04-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: mikrokredensial
+      MYSQL_USER: praktikum
+      MYSQL_PASSWORD: praktikum123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
